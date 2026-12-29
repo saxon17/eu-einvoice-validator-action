@@ -1,5 +1,5 @@
-name: 'EU E-Invoice Validator (XRechnung, Peppol BIS 3.0, Factur-X, EN 16931)'
-description: 'Pre-flight validate UBL 2.1, CII XML, and hybrid Factur-X/ZUGFeRD PDF/A-3 invoices against 124 EN 16931, XRechnung 3.0, Peppol BIS 3.0, and Factur-X rules in CI/CD.'
+name: 'EU E-Invoice Validator (XRechnung & Peppol)'
+description: 'Validate XRechnung 3.0, Peppol BIS 3.0, Factur-X/ZUGFeRD & EN 16931 e-invoices against 124 rules in CI/CD.'
 author: 'EU E-Invoice API'
 branding:
   icon: 'check-circle'
