@@ -1,0 +1,39 @@
+name: 'EU E-Invoice Validator (XRechnung, Peppol BIS 3.0, Factur-X, EN 16931)'
+description: 'Pre-flight validate UBL 2.1, CII XML, and hybrid Factur-X/ZUGFeRD PDF/A-3 invoices against 124 EN 16931, XRechnung 3.0, Peppol BIS 3.0, and Factur-X rules in CI/CD.'
+author: 'EU E-Invoice API'
+branding:
+  icon: 'check-circle'
+  color: 'blue'
+
+inputs:
+  files:
+    description: 'Comma-separated file paths or directory paths containing .xml or Factur-X .pdf invoices to validate.'
+    required: true
+  profile:
+    description: 'Validation profile: auto, en16931, xrechnung, peppol, or factur-x (default: auto).'
+    required: false
+    default: 'auto'
+  api-key:
+    description: 'Optional EU E-Invoice API License Key for higher throughput & unlimited CI runs (https://einvoice.secretpiiguard.com/pricing).'
+    required: false
+    default: ''
+  api-url:
+    description: 'API base URL (default: https://einvoice.secretpiiguard.com).'
+    required: false
+    default: 'https://einvoice.secretpiiguard.com'
+  fail-on-error:
+    description: 'Fail the workflow step when any invoice has FATAL validation errors (default: true).'
+    required: false
+    default: 'true'
+
+outputs:
+  valid:
+    description: 'true if all validated files passed with zero FATAL errors, otherwise false.'
+  files-checked:
+    description: 'Total number of invoice files checked.'
+  total-errors:
+    description: 'Total FATAL validation errors found across all checked files.'
+
+runs:
+  using: 'node20'
+  main: 'index.mjs'
